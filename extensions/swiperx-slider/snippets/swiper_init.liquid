@@ -1,0 +1,99 @@
+{% comment %}
+  Swiper Initialization Snippet
+  This snippet handles the JavaScript initialization of Swiper sliders
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all Swiper instances
+    const swiperContainers = document.querySelectorAll('.swiperx-slider-container');
+    
+    swiperContainers.forEach(function(container) {
+      const swiperElement = container.querySelector('.swiper');
+      const configData = swiperElement.getAttribute('data-swiper-config');
+      
+      if (!configData) return;
+      
+      try {
+        const config = JSON.parse(configData);
+        
+        // Import Swiper dynamically
+        import('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs').then(function(SwiperModule) {
+          const Swiper = SwiperModule.default;
+          
+          // Configure Swiper options
+          const swiperConfig = {
+            slidesPerView: config.slidesPerView || 3,
+            spaceBetween: config.spaceBetween || 30,
+            loop: config.loop || false,
+            effect: config.effect || 'slide',
+            autoplay: config.autoplay ? {
+              delay: config.autoplayDelay || 3000,
+              disableOnInteraction: false,
+            } : false,
+            breakpoints: {
+              320: {
+                slidesPerView: 1,
+                spaceBetween: 16
+              },
+              480: {
+                slidesPerView: 1.5,
+                spaceBetween: 20
+              },
+              640: {
+                slidesPerView: 2,
+                spaceBetween: 24
+              },
+              768: {
+                slidesPerView: Math.min(2.5, config.slidesPerView || 3),
+                spaceBetween: 28
+              },
+              1024: {
+                slidesPerView: Math.min(3, config.slidesPerView || 3),
+                spaceBetween: config.spaceBetween || 30
+              },
+              1280: {
+                slidesPerView: config.slidesPerView || 3,
+                spaceBetween: config.spaceBetween || 30
+              }
+            }
+          };
+          
+          // Add navigation if enabled
+          if (config.navigation) {
+            swiperConfig.navigation = {
+              nextEl: swiperElement.querySelector('.swiper-button-next'),
+              prevEl: swiperElement.querySelector('.swiper-button-prev'),
+            };
+          }
+          
+          // Add pagination if enabled
+          if (config.pagination) {
+            swiperConfig.pagination = {
+              el: swiperElement.querySelector('.swiper-pagination'),
+              clickable: true,
+              dynamicBullets: true,
+            };
+          }
+          
+          // Add scrollbar if present
+          const scrollbarEl = swiperElement.querySelector('.swiper-scrollbar');
+          if (scrollbarEl) {
+            swiperConfig.scrollbar = {
+              el: scrollbarEl,
+              draggable: true,
+            };
+          }
+          
+          // Initialize Swiper
+          new Swiper(swiperElement, swiperConfig);
+        }).catch(function(error) {
+          console.error('Failed to load Swiper:', error);
+        });
+        
+      } catch (error) {
+        console.error('Failed to parse Swiper config:', error);
+      }
+    });
+  });
+</script>

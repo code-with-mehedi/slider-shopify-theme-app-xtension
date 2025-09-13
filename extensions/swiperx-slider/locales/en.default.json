@@ -1,0 +1,28 @@
+{
+  "ratings": {
+    "stars": {
+      "label": "Ratings"
+    },
+    "home": {
+      "recommendationText": "Recommended Product!"
+    }
+  },
+  "swiperx": {
+    "slider": {
+      "add_to_cart": "Add to Cart",
+      "learn_more": "Learn More",
+      "loading": "Loading...",
+      "no_products": "No products available",
+      "no_images": "No images available",
+      "no_custom_content": "No custom content configured",
+      "configure_custom_slide": "Please configure your custom slide content in the block settings.",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "example": {
+      "title": "Featured Products",
+      "placeholder_image": "Product Image",
+      "placeholder_title": "Sample Product"
+    }
+  }
+}
